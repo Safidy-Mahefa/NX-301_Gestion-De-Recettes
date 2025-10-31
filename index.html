@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NX-301 - Gestion de recettes</title>
+  
+  <!-- Bootstrap CSS CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+  
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="container py-4">
+
+    <!-- Hero -->
+    <div class="hero-section mb-5 text-center d-flex align-items-center justify-content-center" style="height: 70vh;">
+      <div class="hero-overlay position-absolute top-0 start-0 w-100 h-100"></div>
+      <div class="hero-content position-relative">
+        <h1 class="fw-bold display-1 text-uppercase" style="letter-spacing:-2px; line-height:1;">
+          NX-301 : Gestion de recettes
+        </h1>
+      </div>
+    </div>
+
+    <!-- Toolbar -->
+    <div class="filter-bar d-flex flex-wrap align-items-center justify-content-between gap-3 p-2">
+      <div class="d-flex flex-wrap gap-2 align-items-center">
+        <!-- Barre de recherche  -->
+        <div class="input-group" style="width:240px;">
+          <span class="input-group-text bg-white border-end-0" id="search-addon" aria-hidden="true">
+            <i class="bi bi-search"></i>
+          </span>
+          <input type="text" class="form-control findNameInput border-start-0" placeholder="Rechercher une recette" aria-label="Rechercher une recette" aria-describedby="search-addon">
+        </div>
+
+        <!-- Type filter -->
+        <div style="width:180px;">
+          <label class="visually-hidden" for="filter-type">Filtrer par type</label>
+          <div class="input-group">
+            <button class="btn btn-outline-secondary border-end-0" type="button" disabled aria-hidden="true">
+              <i class="bi bi-list"></i>
+            </button>
+            <select id="filter-type" class="form-select" aria-label="Filtrer par type">
+              <option selected>Filtrer par type</option>
+              <option value="Plat principal">Plat principal</option>
+              <option value="Dessert">Dessert</option>
+              <option value="Entrée">Entrée</option>
+              <option value="Boisson">Boisson</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bouton ajouter -->
+      <button class="btn btn-primary btn-add d-flex align-items-center" data-bs-toggle="modal" data-bs-target="#addRecipeModal" type="button" aria-label="Nouvelle recette">
+        <i class="bi bi-plus-circle" aria-hidden="true"></i>
+        <span>Nouvelle recette</span>
+      </button>
+    </div>
+
+    <!-- Modal d'ajout de recette -->
+    <div class="modal fade" id="addRecipeModal" tabindex="-1" aria-labelledby="addRecipeModalLabel" aria-hidden="true">
+      <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content">
+
+          <div class="modal-header border-0">
+            <h5 class="modal-title fw-bold" id="addRecipeModalLabel">
+              <i class="bi bi-plus-circle me-2 text-danger"></i>Ajouter une nouvelle recette
+            </h5>
+            <button type="button" class="btn-close btn-close-black" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+
+          <div class="modal-body">
+            <form id="addForm">
+
+              <!-- Photo -->
+              <div class="mb-3">
+                <label class="form-label">Photo de la recette</label>
+                <input class="form-control urlImg" type="file" accept="image/*">
+                <div class="form-text text-secondary">Téléversez une image attrayante de votre plat.</div>
+              </div>
+
+              <!-- Titre -->
+              <div class="mb-3">
+                <label class="form-label">Titre de la recette *</label>
+                <input required type="text" class="form-control recipeTitle" placeholder="Ex : Pâtes à la bolognaise">
+              </div>
+
+              <!-- Description -->
+              <div class="mb-3">
+                <label class="form-label">Brève description *</label>
+                <textarea required class="form-control recipeDesc" rows="2" placeholder="Une courte introduction appétissante..."></textarea>
+              </div>
+
+              <!-- Type et difficulté -->
+              <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                  <label class="form-label">Type de plat *</label>
+                  <select class="form-select recipeType">
+                    <option>Entrée</option>
+                    <option>Plat principal</option>
+                    <option>Dessert</option>
+                    <option>Boisson</option>
+                  </select>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Niveau de difficulté *</label>
+                  <select class="form-select recipeDiffc">
+                    <option>Facile</option>
+                    <option>Moyen</option>
+                    <option>Difficile</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Ingrédients -->
+              <div class="mb-3">
+                <label class="form-label">Ingrédients *</label>
+                <textarea required class="form-control recipeIngr" rows="3" placeholder="Listez les ingrédients, séparés par une virgule."></textarea>
+              </div>
+
+              <!-- Étapes de préparation -->
+              <div class="mb-3">
+                <label class="form-label">Étapes de préparation *</label>
+                <textarea required class="form-control recipeStep" rows="5" placeholder="Décrivez les étapes de la préparation séparés par une virgule."></textarea>
+              </div>
+
+              <!-- Durée -->
+              <div class="mb-3">
+                <label class="form-label">Durée estimée *</label>
+                <input required type="text" class="form-control recipeTime" placeholder="Ex : 45 minutes">
+              </div>
+
+            </form>
+          </div>
+
+          <div class="modal-footer border-0 d-flex justify-content-between">
+            <button type="button" class="btn btn-outline-light rounded-pill px-4" data-bs-dismiss="modal">
+              <i class="bi bi-x-circle me-1"></i>Annuler
+            </button>
+            <button type="submit" class="btn btn-danger rounded-pill px-4" form="addForm">
+              <i class="bi bi-check2-circle me-1"></i>Enregistrer la recette
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- Recipes Grid -->
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-4 recipeContainer">
+        <!-- Les cards Ici-->
+      </div>
+    </div>
+
+    <!-- Modal de modification de recette -->
+    <div class="modal fade" id="modifRecipeModal" tabindex="-1" aria-labelledby="modifRecipeModalLabel" aria-hidden="true">
+      <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content">
+
+          <div class="modal-header border-0">
+            <h5 class="modal-title fw-bold" id="modifRecipeModalLabel">
+              <i class="bi bi-plus-circle me-2 text-danger"></i>Modifier la recette
+            </h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+
+          <div class="modal-body">
+            <form id="modifForm">
+
+              <!-- Photo -->
+              <div class="mb-3">
+                <label class="form-label">Photo de la recette</label>
+                <input class="form-control modifurlImg" type="file" accept="image/*">
+                <div class="form-text text-secondary">Téléversez une image attrayante de votre plat.</div>
+              </div>
+
+              <!-- Titre -->
+              <div class="mb-3">
+                <label class="form-label">Titre de la recette *</label>
+                <input required type="text" class="form-control modifrecipeTitle" placeholder="Ex : Pâtes à la bolognaise">
+              </div>
+
+              <!-- Description -->
+              <div class="mb-3">
+                <label class="form-label">Brève description *</label>
+                <textarea required class="form-control modifrecipeDesc" rows="2" placeholder="Une courte introduction appétissante..."></textarea>
+              </div>
+
+              <!-- Type et difficulté -->
+              <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                  <label class="form-label">Type de plat *</label>
+                  <select class="form-select modifrecipeType">
+                    <option>Entrée</option>
+                    <option>Plat principal</option>
+                    <option>Dessert</option>
+                    <option>Boisson</option>
+                  </select>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Niveau de difficulté *</label>
+                  <select class="form-select modifrecipeDiffc">
+                    <option>Facile</option>
+                    <option>Moyen</option>
+                    <option>Difficile</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Ingrédients -->
+              <div class="mb-3">
+                <label class="form-label">Ingrédients *</label>
+                <textarea required class="form-control modifrecipeIngr" rows="3" placeholder="Listez les ingrédients, séparés par une virgule."></textarea>
+              </div>
+
+              <!-- Étapes de préparation -->
+              <div class="mb-3">
+                <label class="form-label">Étapes de préparation *</label>
+                <textarea required class="form-control modifrecipeStep" rows="5" placeholder="Décrivez les étapes de la préparation séparés par une virgule."></textarea>
+              </div>
+
+              <!-- Durée -->
+              <div class="mb-3">
+                <label class="form-label">Durée estimée *</label>
+                <input required type="text" class="form-control modifrecipeTime" placeholder="Ex : 45 minutes">
+              </div>
+
+            </form>
+          </div>
+
+          <div class="modal-footer border-0 d-flex justify-content-between">
+            <button type="button" class="btn btn-outline-light rounded-pill px-4" data-bs-dismiss="modal">
+              <i class="bi bi-x-circle me-1"></i>Annuler
+            </button>
+            <button type="submit" form="modifForm" class="btn btn-danger rounded-pill px-4">
+              <i class="bi bi-check2-circle me-1"></i>Modifier la recette
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toastContainer" class="toast-container position-fixed top-0 end-0 p-3">
+      <div id="liveToast" class="toast align-items-center text-bg-success" role="alert" aria-live="assertive" aria-atomic="true">
+        <div class="d-flex">
+          <div class="toast-body"></div>
+          <button type="button" class="btn-close me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="text-center mt-5 text-secondary small">
+      © 2025 NX-301 – All rights reserved
+    </footer>
+
+  </div>
+
+  <!-- Bootstrap Bundle JS CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  
+  <!-- Custom JS -->
+  <script src="script.js"></script>
+</body>
+</html>

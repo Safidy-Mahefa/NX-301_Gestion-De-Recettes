@@ -1,0 +1,212 @@
+body {
+  background: #f7fafc;
+  color: #222;
+  font-family: 'Poppins', sans-serif;
+  min-height: 100vh;
+}
+
+.hero-section {
+  position: relative;
+  background: url("hero.jpg") center/cover no-repeat;
+  height: 320px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #222;
+  margin-bottom: 2rem;
+  box-shadow: 0 6px 32px rgba(44,62,80,0.07);
+  border: none;
+}
+
+.hero-overlay {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(34,197,94, 0.08);
+  border-radius: 20px;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+}
+
+.recipe-card {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  overflow: hidden;
+  transition: box-shadow 0.3s, transform 0.3s;
+  color: #222;
+  box-shadow: 0 2px 8px rgba(44,62,80,0.04);
+  margin-bottom: 1rem;
+}
+
+.recipe-card:hover {
+  transform: translateY(-3px) scale(1.01);
+  box-shadow: 0 8px 24px rgba(44,62,80,0.10);
+  border-color: #22c55e;
+}
+
+.recipe-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.recipe-card .card-body {
+  padding: 1rem;
+}
+
+.filter-bar {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 1rem;
+  margin-bottom: 2rem;
+  color: #222;
+  box-shadow: 0 1px 4px rgba(44,62,80,0.06);
+}
+
+.btn-add {
+  background-color: #22c55e;
+  border: none;
+  border-radius: 30px;
+  padding: 0.6rem 1.4rem;
+  color: #fff;
+  font-weight: 600;
+  box-shadow: none;
+  transition: background 0.3s;
+}
+
+.btn-add:hover {
+  background-color: #16a34a;
+}
+
+input.form-control, select.form-select, textarea.form-control {
+  background-color: #f9fafb;
+  border: 1px solid #e2e8f0;
+  color: #222;
+  border-radius: 10px;
+}
+
+input.form-control:focus, select.form-select:focus, textarea.form-control:focus {
+  border-color: #22c55e;
+  box-shadow: 0 0 0 2px #bbf7d0;
+}
+
+input::placeholder, textarea::placeholder {
+  color: #a0aec0;
+}
+
+.dropdown-menu {
+  background-color: #fff;
+  border: 1px solid #e2e8f0;
+  color: #222;
+  border-radius: 10px;
+}
+
+.dropdown-item.text-warning {
+  color: #22c55e !important;
+}
+
+.dropdown-item.text-danger {
+  color: #d62828 !important;
+}
+
+.btn-outline-light, .btn-danger {
+  border-radius: 20px;
+  font-weight: 500;
+}
+
+.btn-outline-light {
+  color: #222;
+  border-color: #e2e8f0;
+  background: #fff;
+}
+
+.btn-outline-light:hover {
+  background: #bbf7d0;
+  color: #14532d;
+  border-color: #22c55e;
+}
+
+.btn-danger {
+  background: #22c55e;
+  border: none;
+  color: #fff;
+}
+
+.btn-danger:hover {
+  background: #16a34a;
+  color: #fff;
+}
+
+.modal-content {
+  background: #fff;
+  color: #222;
+  border-radius: 20px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 2px 16px rgba(44,62,80,0.08);
+}
+
+.modal-header .modal-title {
+  color: #222;
+}
+
+.modal-header .bi-plus-circle,
+.modal-header .bi-x-circle {
+  color: #22c55e !important;
+}
+
+.form-label {
+  color: #222;
+  font-weight: 500;
+}
+
+.form-text.text-secondary {
+  color: #666 !important;
+}
+
+.text-secondary {
+  color: #666 !important;
+}
+
+.text-white {
+  color: #222 !important;
+}
+
+.text-danger {
+  color: #22c55e !important;
+}
+
+.rounded-pill {
+  border-radius: 30px !important;
+}
+
+.collapse .p-3 {
+  background-color: #f5fdf7 !important;
+  border: 1px solid #e2e8f0;
+}
+
+footer {
+  color: #666;
+  background: #f7fafc;
+  border-top: 1px solid #e2e8f0;
+  box-shadow: 0 -2px 8px rgba(44,62,80,0.04);
+}
+
+
+
+.btn-add {
+  padding: 0.45rem 0.7rem;
+  border-radius: 0.5rem;
+}
+@media (max-width: 575.98px) {
+  .filter-bar { gap: 0.5rem; }
+  .btn-add { width: 100%; justify-content: center; }
+  .filter-bar .d-flex.flex-wrap { gap: 0.5rem; }
+}
