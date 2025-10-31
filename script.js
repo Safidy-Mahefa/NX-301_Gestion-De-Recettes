@@ -43,9 +43,9 @@ class recipeManager {
               break;
             default:
               this.recipes.splice(this.recipes.indexOf(value),1);
-              showToast(`Recette : '${name}' supprimée avec succès`, "warning");
-              remove = true;
+              showToast(`Recette : '${name}' supprimée avec succès`, "warning");   
           }
+          remove = true;
         }
       }
       if (remove == false) {
